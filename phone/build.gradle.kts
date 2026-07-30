@@ -86,7 +86,7 @@ dependencies {
     implementation("com.google.mlkit:barcode-scanning:17.2.0")
 
     // Wear OS communication
-    implementation("com.google.android.gms:play-services-wearable:18.1.0")
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     // Biometrics & fragments
     implementation("androidx.biometric:biometric:1.1.0")
