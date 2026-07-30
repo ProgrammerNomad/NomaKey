@@ -1,11 +1,14 @@
 package com.nomakey.authenticator.ui.screens
 
+import android.app.Activity
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.nomakey.authenticator.security.ScreenshotBlocker
 import com.nomakey.authenticator.ui.components.NomaCard
 import com.nomakey.authenticator.ui.components.NomaPrimaryButton
 import com.nomakey.authenticator.ui.theme.NomaSpacing
@@ -19,13 +22,21 @@ fun ExportQrScreen(
     onDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     var secondsRemaining by remember { mutableIntStateOf(120) }
+
+    DisposableEffect(Unit) {
+        val activity = context as? Activity
+        activity?.let { ScreenshotBlocker.enable(it) }
+        onDispose { activity?.let { ScreenshotBlocker.disable(it) } }
+    }
 
     LaunchedEffect(Unit) {
         while (secondsRemaining > 0) {
             delay(1_000)
             secondsRemaining--
         }
+        onDone()
     }
 
     Scaffold(

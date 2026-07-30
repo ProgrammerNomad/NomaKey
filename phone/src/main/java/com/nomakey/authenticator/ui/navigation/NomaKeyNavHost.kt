@@ -1,6 +1,9 @@
 package com.nomakey.authenticator.ui.navigation
 
 import androidx.activity.ComponentActivity
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,6 +21,7 @@ import androidx.navigation.navArgument
 import com.nomakey.authenticator.NomaKeyApplication
 import com.nomakey.authenticator.core.model.Account
 import com.nomakey.authenticator.ui.screens.*
+import com.nomakey.authenticator.ui.theme.NomaMotion
 import com.nomakey.authenticator.ui.viewmodel.AccountListViewModel
 import com.nomakey.authenticator.ui.viewmodel.AddAccountViewModel
 import com.nomakey.authenticator.ui.viewmodel.SecurityHealthViewModel
@@ -44,7 +48,11 @@ fun NomaKeyNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = startDestination
+        startDestination = startDestination,
+        enterTransition = { fadeIn(animationSpec = tween(NomaMotion.Medium)) },
+        exitTransition = { fadeOut(animationSpec = tween(NomaMotion.Fast)) },
+        popEnterTransition = { fadeIn(animationSpec = tween(NomaMotion.Medium)) },
+        popExitTransition = { fadeOut(animationSpec = tween(NomaMotion.Fast)) }
     ) {
         composable(Routes.ONBOARDING) {
             OnboardingScreen(

@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -14,6 +15,7 @@ import com.nomakey.authenticator.core.model.OtpType
 import com.nomakey.authenticator.core.otp.Base32
 import com.nomakey.authenticator.core.otp.HotpGenerator
 import com.nomakey.authenticator.core.otp.TotpGenerator
+import com.nomakey.authenticator.security.ClipboardHelper
 import com.nomakey.authenticator.ui.theme.NomaSpacing
 import kotlinx.coroutines.delay
 
@@ -24,6 +26,7 @@ fun NomaOTPCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     var currentCode by remember(account.id) { mutableStateOf("------") }
     var remainingSeconds by remember(account.id) { mutableIntStateOf(account.period) }
     var showCopied by remember { mutableStateOf(false) }
@@ -72,6 +75,7 @@ fun NomaOTPCard(
             contentDescription = "$issuer, ${account.accountName}, code $otpSpaced, $remainingSeconds seconds remaining"
         },
         onClick = {
+            ClipboardHelper.copyOtp(context, currentCode)
             onCopy()
             showCopied = true
             onClick()

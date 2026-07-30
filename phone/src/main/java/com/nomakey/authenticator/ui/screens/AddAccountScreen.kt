@@ -8,11 +8,14 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import com.nomakey.authenticator.core.model.Algorithm
 import com.nomakey.authenticator.core.model.OtpType
 import com.nomakey.authenticator.qr.QrScanner
 import com.nomakey.authenticator.ui.components.NomaPrimaryButton
+import com.nomakey.authenticator.ui.components.NomaTextButton
 import com.nomakey.authenticator.ui.theme.NomaSpacing
+import com.nomakey.authenticator.util.NomaHaptics
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,6 +50,7 @@ fun AddAccountScreen(
     var algorithm by remember { mutableStateOf(Algorithm.SHA1) }
     var group by remember { mutableStateOf("") }
     var tags by remember { mutableStateOf("") }
+    val view = LocalView.current
 
     Scaffold(
         topBar = {
@@ -85,12 +89,24 @@ fun AddAccountScreen(
 
             when (selectedTab) {
                 0 -> {
-                    QrScanner(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        onQrScanned = onQrScanned
-                    )
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        QrScanner(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                            onQrScanned = { uri ->
+                                NomaHaptics.confirm(view)
+                                onQrScanned(uri)
+                            }
+                        )
+                        NomaTextButton(
+                            text = "Can't scan? Enter manually",
+                            onClick = { selectedTab = 1 },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(NomaSpacing.md)
+                        )
+                    }
                 }
                 1 -> {
                     Column(

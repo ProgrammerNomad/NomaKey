@@ -16,18 +16,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.tooling.preview.Preview
 import com.nomakey.authenticator.core.model.Account
 import com.nomakey.authenticator.core.model.Algorithm
 import com.nomakey.authenticator.core.model.OtpType
-import com.nomakey.authenticator.core.otp.Base32
-import com.nomakey.authenticator.core.otp.HotpGenerator
-import com.nomakey.authenticator.core.otp.TotpGenerator
-import com.nomakey.authenticator.security.ClipboardHelper
 import com.nomakey.authenticator.ui.components.*
 import com.nomakey.authenticator.ui.theme.NomaKeyTheme
 import com.nomakey.authenticator.ui.theme.NomaSpacing
+import com.nomakey.authenticator.util.NomaHaptics
 import com.nomakey.authenticator.util.TimeDriftChecker
 import kotlinx.coroutines.launch
 
@@ -48,7 +45,7 @@ fun AccountListScreen(
     onDismissError: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
+    val view = LocalView.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var driftDismissed by remember { mutableStateOf(false) }
@@ -163,9 +160,6 @@ fun AccountListScreen(
                                 dismissContent = {
                                     AccountOtpItem(
                                         account = account,
-                                        onCopy = { code ->
-                                            ClipboardHelper.copyOtp(context, code)
-                                        },
                                         onClick = { onAccountClick(account) }
                                     )
                                 }
@@ -188,6 +182,7 @@ fun AccountListScreen(
                     onClick = {
                         onDeleteAccount(accountId)
                         pendingDeleteId.value = null
+                        NomaHaptics.confirm(view)
                         scope.launch {
                             val result = snackbarHostState.showSnackbar(
                                 message = "Account deleted",
@@ -195,7 +190,10 @@ fun AccountListScreen(
                                 duration = SnackbarDuration.Long
                             )
                             when (result) {
-                                SnackbarResult.ActionPerformed -> onUndoDelete()
+                                SnackbarResult.ActionPerformed -> {
+                                    NomaHaptics.tick(view)
+                                    onUndoDelete()
+                                }
                                 SnackbarResult.Dismissed -> onClearUndo()
                             }
                         }
@@ -212,43 +210,12 @@ fun AccountListScreen(
 @Composable
 private fun AccountOtpItem(
     account: Account,
-    onCopy: (String) -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var currentCode by remember(account.id) { mutableStateOf("------") }
-
-    LaunchedEffect(account.id, account.otpType, account.period, account.counter) {
-        while (true) {
-            try {
-                val secret = Base32.decode(account.secret)
-                if (account.otpType == OtpType.TOTP) {
-                    currentCode = TotpGenerator.generate(
-                        secret = secret,
-                        period = account.period,
-                        digits = account.digits,
-                        algorithm = account.algorithm.getHmacAlgorithm()
-                    )
-                    kotlinx.coroutines.delay(1_000)
-                } else {
-                    currentCode = HotpGenerator.generate(
-                        secret = secret,
-                        counter = account.counter,
-                        digits = account.digits,
-                        algorithm = account.algorithm.getHmacAlgorithm()
-                    )
-                    break
-                }
-            } catch (_: Exception) {
-                currentCode = "ERROR"
-                break
-            }
-        }
-    }
-
     NomaOTPCard(
         account = account,
-        onCopy = { onCopy(currentCode) },
+        onCopy = { },
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
     )

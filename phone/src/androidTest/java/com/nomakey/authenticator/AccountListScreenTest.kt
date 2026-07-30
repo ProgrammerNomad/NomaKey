@@ -8,7 +8,9 @@ import com.nomakey.authenticator.core.model.Algorithm
 import com.nomakey.authenticator.core.model.OtpType
 import com.nomakey.authenticator.ui.components.NomaOTPCard
 import com.nomakey.authenticator.ui.screens.AccountListScreen
+import com.nomakey.authenticator.ui.screens.SecurityHealthScreen
 import com.nomakey.authenticator.ui.theme.NomaKeyTheme
+import com.nomakey.authenticator.ui.viewmodel.SecurityCheck
 import org.junit.Rule
 import org.junit.Test
 
@@ -82,5 +84,23 @@ class AccountListScreenTest {
             }
         }
         composeRule.onNodeWithText("GitHub").assertIsDisplayed()
+    }
+
+    @Test
+    fun securityHealth_showsChecklist() {
+        composeRule.setContent {
+            NomaKeyTheme {
+                SecurityHealthScreen(
+                    rating = 4,
+                    checks = listOf(
+                        SecurityCheck("App lock enabled", true),
+                        SecurityCheck("Backup enabled", false)
+                    ),
+                    onBack = {}
+                )
+            }
+        }
+        composeRule.onNodeWithText("Security health").assertIsDisplayed()
+        composeRule.onNodeWithText("App lock enabled").assertIsDisplayed()
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.fragment.app.FragmentActivity
@@ -15,12 +16,14 @@ import com.nomakey.authenticator.security.BiometricAuth
 import com.nomakey.authenticator.ui.components.NomaOutlinedButton
 import com.nomakey.authenticator.ui.components.NomaPrimaryButton
 import com.nomakey.authenticator.ui.theme.NomaSpacing
+import com.nomakey.authenticator.util.NomaHaptics
 
 @Composable
 fun LockScreen(
     onUnlocked: () -> Unit
 ) {
     val context = LocalContext.current
+    val view = LocalView.current
     val appLockManager = NomaKeyApplication.instance.appLockManager
     var pin by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -35,6 +38,7 @@ fun LockScreen(
                 subtitle = "Authenticate to view your codes",
                 onSuccess = {
                     appLockManager.recordUnlock()
+                    NomaHaptics.confirm(view)
                     onUnlocked()
                 },
                 onError = { errorMessage = it }
@@ -108,13 +112,16 @@ fun LockScreen(
                     }
                     appLockManager.setPin(pin)
                     appLockManager.recordUnlock()
+                    NomaHaptics.confirm(view)
                     onUnlocked()
                 } else {
                     if (appLockManager.verifyPin(pin)) {
                         appLockManager.recordUnlock()
+                        NomaHaptics.confirm(view)
                         onUnlocked()
                     } else {
                         errorMessage = "Incorrect PIN"
+                        NomaHaptics.reject(view)
                     }
                 }
             },
@@ -132,6 +139,7 @@ fun LockScreen(
                         subtitle = "Use biometrics",
                         onSuccess = {
                             appLockManager.recordUnlock()
+                            NomaHaptics.confirm(view)
                             onUnlocked()
                         },
                         onError = { errorMessage = it }
