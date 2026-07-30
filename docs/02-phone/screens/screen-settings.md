@@ -43,4 +43,4 @@ Grouped headings: "Security", "Data"
 
 ## Implementation
 
-**Partial**
+**Implemented** - `SettingsScreen.kt` hub with sub-screen navigation.

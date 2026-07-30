@@ -4,7 +4,7 @@ Identity Security Hub specification for Android phone + Wear OS - **v4: ~104 fil
 
 ## Process
 
-- [Documentation-Driven Development (DDD)](DDD-WORKFLOW.md) - includes **Figma phase gate**
+- [Documentation-Driven Development (DDD)](DDD-WORKFLOW.md) - **Docs → Compose → Test**
 - [Definition of Done](06-development/67-definition-of-done.md)
 - [Changelog format](CHANGELOG-FORMAT.md)
 
@@ -17,7 +17,7 @@ Identity Security Hub specification for Android phone + Wear OS - **v4: ~104 fil
 | Audience | Path |
 |----------|------|
 | New developer | README → [01](00-product/01-project-overview.md) → [03](00-product/03-user-flows.md) → [47](05-architecture/47-module-architecture.md) → [14](04-security/14-security.md) → [13](03-wear/13-watch-sync.md) → [36](03-wear/36-wear-home.md) |
-| **Design implementer** | [05](01-design/05-design-system.md) → [06-components](01-design/06-components.md) → [69-motion](01-design/69-motion-system.md) → [screens/](02-phone/screens/) → Figma (see DDD) |
+| **Design implementer** | [05](01-design/05-design-system.md) → [06-components](01-design/06-components.md) → [69-motion](01-design/69-motion-system.md) → [screens/](02-phone/screens/) → Compose (see DDD) |
 | Phone UI | [02](01-design/02-design-principles.md) → [31](02-phone/31-phone-home.md) → [screen-home](02-phone/screens/screen-home.md) → [32](02-phone/32-phone-account-details.md) |
 | Wear UI | [21](03-wear/21-wear-os.md) → [73-wear-theme](03-wear/73-wear-theme.md) → [36](03-wear/36-wear-home.md) → [74-wear-motion](03-wear/74-wear-motion.md) |
 | Security | [44](04-security/44-threat-model.md) → [43](04-security/43-crypto.md) → [adr/](05-architecture/adr/) |
@@ -65,19 +65,19 @@ Identity Security Hub specification for Android phone + Wear OS - **v4: ~104 fil
 | 04 | [04-information-architecture](01-design/04-information-architecture.md) | Reviewed |
 | 05 | [05-design-system](01-design/05-design-system.md) | Reviewed |
 | 06 | [06-components (index)](01-design/06-components.md) | Reviewed |
-| 07 | [07-home-screen](02-phone/07-home-screen.md) | Partial |
+| 07 | [07-home-screen](02-phone/07-home-screen.md) | Implemented |
 | 08 | [08-account-management](02-phone/08-account-management.md) | Partial |
-| 09 | [09-qr-scanner](02-phone/09-qr-scanner.md) | Partial |
-| 10 | [10-import-system](02-phone/10-import-system.md) | Partial |
-| 11 | [11-export-system](02-phone/11-export-system.md) | Partial |
+| 09 | [09-qr-scanner](02-phone/09-qr-scanner.md) | Implemented |
+| 10 | [10-import-system](02-phone/10-import-system.md) | Implemented |
+| 11 | [11-export-system](02-phone/11-export-system.md) | Implemented |
 | 12 | [12-backup-system](04-security/12-backup-system.md) | Partial |
 | 13 | [13-watch-sync](03-wear/13-watch-sync.md) | Partial |
 | 14 | [14-security](04-security/14-security.md) | Partial |
 | 15 | [15-storage](05-architecture/15-storage.md) | Partial |
 | 16 | [16-phone-watch-protocol](03-wear/16-phone-watch-protocol.md) | Partial |
 | 17 | [17-notifications](02-phone/17-notifications.md) | Draft |
-| 18 | [18-security-health](02-phone/18-security-health.md) | Draft |
-| 19 | [19-compose-design-system](02-phone/19-compose-design-system.md) | Partial |
+| 18 | [18-security-health](02-phone/18-security-health.md) | Implemented |
+| 19 | [19-compose-design-system](02-phone/19-compose-design-system.md) | Implemented |
 | 20 | [20-compose-navigation](02-phone/20-compose-navigation.md) | Implemented |
 | 21 | [21-wear-os](03-wear/21-wear-os.md) | Reviewed |
 | 22 | [22-testing](06-development/22-testing.md) | Partial |
@@ -89,14 +89,14 @@ Identity Security Hub specification for Android phone + Wear OS - **v4: ~104 fil
 | 28 | [28-roadmap](08-future/28-roadmap.md) | Reviewed |
 | 29 | [29-known-limitations](08-future/29-known-limitations.md) | Reviewed |
 | 30 | [30-decision-log (index)](05-architecture/30-decision-log.md) | Reviewed |
-| 31 | [31-phone-home](02-phone/31-phone-home.md) | Partial |
-| 32 | [32-phone-account-details](02-phone/32-phone-account-details.md) | Partial |
-| 33 | [33-phone-settings](02-phone/33-phone-settings.md) | Partial |
-| 34 | [34-phone-onboarding](02-phone/34-phone-onboarding.md) | Draft |
+| 31 | [31-phone-home](02-phone/31-phone-home.md) | Implemented |
+| 32 | [32-phone-account-details](02-phone/32-phone-account-details.md) | Implemented |
+| 33 | [33-phone-settings](02-phone/33-phone-settings.md) | Implemented |
+| 34 | [34-phone-onboarding](02-phone/34-phone-onboarding.md) | Implemented |
 | 35 | [35-phone-permissions](02-phone/35-phone-permissions.md) | Partial |
-| 36 | [36-wear-home](03-wear/36-wear-home.md) | Partial |
+| 36 | [36-wear-home](03-wear/36-wear-home.md) | Implemented |
 | 37 | [37-wear-navigation](03-wear/37-wear-navigation.md) | Draft |
-| 38 | [38-wear-components](03-wear/38-wear-components.md) | Partial |
+| 38 | [38-wear-components](03-wear/38-wear-components.md) | Implemented |
 | 39 | [39-wear-sync-ui](03-wear/39-wear-sync-ui.md) | Draft |
 | 40 | [40-watch-complications](03-wear/40-watch-complications.md) | Draft |
 | 41 | [41-watch-battery](03-wear/41-watch-battery.md) | Draft |
@@ -126,7 +126,7 @@ Identity Security Hub specification for Android phone + Wear OS - **v4: ~104 fil
 | 65 | [65-issuer-icon-pack](01-design/65-issuer-icon-pack.md) | Partial |
 | 66 | [66-time-integrity](04-security/66-time-integrity.md) / [66-import-engine](05-architecture/66-import-engine.md) | Partial |
 | 67 | [67-definition-of-done](06-development/67-definition-of-done.md) | Reviewed |
-| 68 | [68-device-awareness](00-product/68-device-awareness.md) | Draft |
+| 68 | [68-device-awareness](00-product/68-device-awareness.md) | Implemented |
 | 69 | [69-motion-system](01-design/69-motion-system.md) | Reviewed |
 | 70 | [70-illustrations](01-design/70-illustrations.md) | Reviewed |
 | 71 | [71-haptics](01-design/71-haptics.md) | Reviewed |

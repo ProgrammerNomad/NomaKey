@@ -12,16 +12,16 @@ Private Material-style component catalog. **Do not use raw Material in feature s
 
 | Component | Spec | Status |
 |-----------|------|--------|
-| NomaPrimaryButton (+ Outlined, Danger) | [components/NomaPrimaryButton.md](components/NomaPrimaryButton.md) | Planned |
-| NomaCard | [components/NomaCard.md](components/NomaCard.md) | Planned |
-| NomaOTPCard | [components/NomaOTPCard.md](components/NomaOTPCard.md) | Partial |
-| NomaSearchBar | [components/NomaSearchBar.md](components/NomaSearchBar.md) | Planned |
-| NomaBadge | [components/NomaBadge.md](components/NomaBadge.md) | Planned |
-| NomaSecurityBanner | [components/NomaSecurityBanner.md](components/NomaSecurityBanner.md) | Planned |
-| NomaEmptyState | [components/NomaEmptyState.md](components/NomaEmptyState.md) | Planned |
-| NomaCountdownTimer | [components/NomaCountdownTimer.md](components/NomaCountdownTimer.md) | Partial |
-| NomaAccountAvatar | [components/NomaAccountAvatar.md](components/NomaAccountAvatar.md) | Partial |
-| NomaSnackbarUndo | [components/NomaSnackbarUndo.md](components/NomaSnackbarUndo.md) | Planned |
+| NomaPrimaryButton (+ Outlined, Danger) | [components/NomaPrimaryButton.md](components/NomaPrimaryButton.md) | Implemented |
+| NomaCard | [components/NomaCard.md](components/NomaCard.md) | Implemented |
+| NomaOTPCard | [components/NomaOTPCard.md](components/NomaOTPCard.md) | Implemented |
+| NomaSearchBar | [components/NomaSearchBar.md](components/NomaSearchBar.md) | Implemented |
+| NomaBadge | [components/NomaBadge.md](components/NomaBadge.md) | Implemented |
+| NomaSecurityBanner | [components/NomaSecurityBanner.md](components/NomaSecurityBanner.md) | Implemented |
+| NomaEmptyState | [components/NomaEmptyState.md](components/NomaEmptyState.md) | Implemented |
+| NomaCountdownTimer | [components/NomaCountdownTimer.md](components/NomaCountdownTimer.md) | Implemented |
+| NomaAccountAvatar | [components/NomaAccountAvatar.md](components/NomaAccountAvatar.md) | Implemented |
+| NomaSnackbarUndo | [components/NomaSnackbarUndo.md](components/NomaSnackbarUndo.md) | Implemented |
 
 ## Related
 

@@ -19,24 +19,23 @@ flowchart LR
     Test --> Release[Release]
 ```
 
-## Phase Gate: Documentation → Design → Code
+## Phase Gate: Documentation → Compose → Test
 
-After doc v4 (screen specs, component catalog, motion system), **pause new docs** and complete Figma before major UI implementation:
+Implement UI directly from docs (no Figma required). After doc v4 screen/component specs exist:
 
 ```mermaid
 flowchart LR
-    DocsV3[Docs_v3_72files] --> DocsV4[Docs_v4_screens_components_motion]
-    DocsV4 --> Figma[Figma_UI_Kit_and_Prototypes]
-    Figma --> Compose[Jetpack_Compose_Implementation]
+    DocsV4[docs_v4_specs] --> Compose[Jetpack_Compose_Implementation]
+    Compose --> Test[Tests_and_a11y]
 ```
 
-### Figma Deliverables Checklist
+### Compose Implementation Checklist
 
-- [ ] UI Kit - every [Noma component](01-design/components/) with states
-- [ ] Phone mockups - every [screen spec](02-phone/screens/)
-- [ ] Wear OS mockups - [36-wear-home](03-wear/36-wear-home.md), sync, complications
-- [ ] Interactive prototype - add account, copy OTP, export, watch sync
-- [ ] Motion references - [69-motion-system](01-design/69-motion-system.md) durations applied
+- [ ] Uses Noma* components from `ui/components/` (ADR-007)
+- [ ] Matches screen spec in `02-phone/screens/`
+- [ ] Dark mode + TalkBack verified
+- [ ] Wear parity if account-affecting
+- [ ] Doc status updated after merge
 
 Changelog conventions: [CHANGELOG-FORMAT.md](CHANGELOG-FORMAT.md). Git workflow: [52-git-workflow](06-development/52-git-workflow.md).
 

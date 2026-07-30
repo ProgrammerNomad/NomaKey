@@ -59,4 +59,4 @@ Save triggers sync prompt.
 
 ## Implementation
 
-**Planned** - currently saves directly after scan
+**Implemented** - `ScannerPreviewScreen.kt`.

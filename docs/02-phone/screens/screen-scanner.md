@@ -71,4 +71,4 @@ N/A - phone only
 
 ## Implementation
 
-**Partial**
+**Implemented** - `AddAccountScreen.kt` + `QrScanner.kt`.

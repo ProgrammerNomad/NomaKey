@@ -1,4 +1,4 @@
-> Status: Partial
+> Status: Implemented
 > Implementation: See sections (Implemented / Partial / Planned)
 > Last aligned with code: v1.0.0
 

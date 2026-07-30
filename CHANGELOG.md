@@ -2,6 +2,21 @@
 
 All notable changes to NomaKey will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Noma design system: theme tokens, 10 `Noma*` Compose components
+- Phone screens: onboarding, scanner preview, import preview/summary, export selection/QR, backup/restore, security health, devices, about/diagnostics
+- Wear UI: horizontal pager, tap-to-copy, wear theme tokens and components
+
+### Changed
+- Home, settings, add account, lock, and detail screens aligned with v4 screen specs
+- Navigation expanded to 15 routes; settings hub pattern
+- Wear `WatchOtpScreen` refactored per docs (pager, haptics, empty state)
+
+### Documentation
+- DDD workflow updated: Docs → Compose → Test (no Figma gate)
+
 ## [1.0.0] - 2026-07-30
 
 ### Added

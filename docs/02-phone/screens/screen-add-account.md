@@ -37,4 +37,4 @@ Tab roles; selected state announced
 
 ## Implementation
 
-**Partial**
+**Implemented** - `AddAccountScreen.kt` (Scan/Manual tabs).

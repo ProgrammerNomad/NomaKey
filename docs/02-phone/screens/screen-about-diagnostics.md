@@ -37,4 +37,4 @@ Diagnostics load async; no secrets in clipboard output.
 
 ## Implementation
 
-**Partial** - about only; diagnostics Planned
+**Implemented** - `AboutDiagnosticsScreen.kt`.

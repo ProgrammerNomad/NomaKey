@@ -46,4 +46,4 @@ Backup status, guide to system settings, restore detection.
 
 ## Implementation
 
-**Partial** - settings section only
+**Implemented** - `BackupRestoreScreen.kt`.

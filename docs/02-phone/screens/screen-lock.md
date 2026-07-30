@@ -1,4 +1,4 @@
-> Status: Partial
+> Status: Implemented
 > Route: `lock`
 > Code: `LockScreen.kt`
 
@@ -58,4 +58,4 @@ N/A - separate watch app lock (Planned)
 
 ## Implementation
 
-**Partial**
+**Implemented** - `LockScreen.kt`.

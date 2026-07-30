@@ -41,4 +41,4 @@ Expiry fade out [MotionMedium](../../01-design/69-motion-system.md)
 
 ## Implementation
 
-**Planned**
+**Implemented** - `ExportQrScreen.kt` (FLAG_SECURE, auto-clear).

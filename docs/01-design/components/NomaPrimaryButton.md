@@ -1,5 +1,5 @@
 > Status: Reviewed
-> Implementation: Planned
+> Implementation: Implemented
 > Target: `phone/.../ui/components/NomaPrimaryButton.kt`
 
 ---

@@ -46,4 +46,4 @@ Flagship device awareness - phone + watch health.
 
 ## Implementation
 
-**Planned**
+**Implemented** - `DevicesScreen.kt`.

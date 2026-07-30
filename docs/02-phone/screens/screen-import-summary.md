@@ -39,4 +39,4 @@ Import complete: [CONFIRM](../../01-design/71-haptics.md)
 
 ## Implementation
 
-**Planned**
+**Implemented** - `ImportSummaryScreen.kt`.

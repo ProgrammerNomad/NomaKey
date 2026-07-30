@@ -51,4 +51,4 @@ Import completes → sync offer.
 
 ## Implementation
 
-**Planned**
+**Implemented** - `ImportPreviewScreen.kt`.

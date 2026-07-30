@@ -41,4 +41,4 @@ None.
 
 ## Implementation
 
-**Partial** - full export without selection UI
+**Implemented** - `ExportSelectionScreen.kt`.

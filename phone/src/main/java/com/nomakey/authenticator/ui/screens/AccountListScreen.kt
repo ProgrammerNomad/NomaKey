@@ -57,7 +57,7 @@ fun AccountListScreen(
 
     Scaffold(
         modifier = modifier,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { NomaSnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("NomaKey") },

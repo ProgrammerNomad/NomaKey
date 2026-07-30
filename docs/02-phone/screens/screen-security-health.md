@@ -35,4 +35,4 @@ Rating computed from weighted checks (see doc 18).
 
 ## Implementation
 
-**Planned**
+**Implemented** - `SecurityHealthScreen.kt` + `SecurityHealthViewModel.kt`.

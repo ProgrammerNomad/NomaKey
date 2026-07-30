@@ -1,5 +1,5 @@
-> Status: Planned
-> Target: `phone/.../ui/components/NomaSnackbarUndo.md`
+> Status: Implemented
+> Target: `phone/.../ui/components/NomaSnackbarHost.kt`
 
 ---
 
@@ -20,7 +20,7 @@ fun NomaSnackbarHost(
 // snackbarHostState.showSnackbar(
 //   message = "Account deleted",
 //   actionLabel = "Undo",
-//   duration = SnackbarDuration.Short // 5s effective for undo
+//   duration = SnackbarDuration.Long
 // )
 ```
 
@@ -53,3 +53,7 @@ Undo tap: [CLOCK_TICK](../71-haptics.md).
 ## Don'ts
 
 - Undo for export (irreversible once shared)
+
+## Implementation
+
+**Implemented** - `NomaSnackbarHost.kt`; undo delete wired in `AccountListScreen.kt`.

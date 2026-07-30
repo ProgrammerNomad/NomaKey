@@ -71,4 +71,4 @@ Account changes trigger watch sync ([13-watch-sync.md](../../03-wear/13-watch-sy
 
 ## Implementation
 
-**Partial** - list + search implemented; banner, undo, swipe actions Planned.
+**Implemented** - `AccountListScreen.kt` with Noma components, security banner, undo snackbar, swipe-delete.

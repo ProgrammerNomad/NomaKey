@@ -55,4 +55,4 @@ Save → sync.
 
 ## Implementation
 
-**Partial** - `AddAccountScreen.kt`
+**Implemented** - `AddAccountScreen.kt` manual tab.
