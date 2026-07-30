@@ -22,13 +22,13 @@
 
 The app is designed with a unique approach to reliability and independence:
 
-✅ **Phone and watch both work independently** — No constant connection needed  
-✅ **OTPs are generated locally** — All computation happens on your device  
-✅ **Works without internet** — Never requires a network connection  
-✅ **Works even if watch is disconnected** — True device independence  
-✅ **No custom cloud, no servers, no user accounts** — Zero external dependencies  
-✅ **Encrypted local storage** — All sensitive data is protected with AES-256  
-✅ **Android system backup only** — Uses Google's built-in encrypted backup  
+✅ **Phone and watch both work independently** - No constant connection needed  
+✅ **OTPs are generated locally** - All computation happens on your device  
+✅ **Works without internet** - Never requires a network connection  
+✅ **Works even if watch is disconnected** - True device independence  
+✅ **No custom cloud, no servers, no user accounts** - Zero external dependencies  
+✅ **Encrypted local storage** - All sensitive data is protected with AES-256  
+✅ **Android system backup only** - Uses Google's built-in encrypted backup  
 
 ---
 
@@ -46,7 +46,7 @@ Existing authenticator apps create **real-world problems** that frustrate users:
 
 ### NomaKey's Solution
 
-NomaKey solves these problems by being **local-first, independent, and recoverable** without sacrificing security. After a one-time setup, your phone and watch function as completely separate authenticators — no connection required.
+NomaKey solves these problems by being **local-first, independent, and recoverable** without sacrificing security. After a one-time setup, your phone and watch function as completely separate authenticators - no connection required.
 
 ---
 
@@ -87,7 +87,7 @@ No data collection. No analytics. No tracking. Your authentication secrets are y
 | **Wear OS Smartwatch** | ✅ Yes | Full independence after sync |
 | **Offline Usage** | ✅ Yes | No internet required |
 | **Disconnected Watch** | ✅ Yes | Works without phone connection |
-| **Custom Cloud** | ❌ No | By design — local only |
+| **Custom Cloud** | ❌ No | By design - local only |
 | **iOS App** | ❌ Not in scope | Future consideration |
 
 ---
@@ -98,8 +98,8 @@ NomaKey follows **industry standards** to ensure compatibility with all major se
 
 ### OTP Types Supported
 
-- **TOTP** (Time-based One-Time Password) — [RFC 6238](https://datatracker.ietf.org/doc/html/rfc6238)
-- **HOTP** (HMAC-based One-Time Password) — [RFC 4226](https://datatracker.ietf.org/doc/html/rfc4226)
+- **TOTP** (Time-based One-Time Password) - [RFC 6238](https://datatracker.ietf.org/doc/html/rfc6238)
+- **HOTP** (HMAC-based One-Time Password) - [RFC 4226](https://datatracker.ietf.org/doc/html/rfc4226)
 
 ### Configuration Options
 
@@ -127,38 +127,38 @@ NomaKey works with all major services including:
 
 ### 🔐 Security Features
 
-- **AES-256 Encryption** — All secrets are encrypted using industry-standard encryption
-- **Android Keystore Integration** — Hardware-backed security where available
-- **Screenshot Blocking** — Prevents accidental exposure of OTP codes
-- **App Auto-Lock** — Configurable timeout for automatic locking
-- **Biometric / PIN Lock** — Optional additional authentication layer
-- **No Clipboard Exposure** — Codes are displayed but never copied insecurely
-- **No Logging** — Secrets never appear in logs or crash reports
+- **AES-256 Encryption** - All secrets are encrypted using industry-standard encryption
+- **Android Keystore Integration** - Hardware-backed security where available
+- **Screenshot Blocking** - Prevents accidental exposure of OTP codes
+- **App Auto-Lock** - Configurable timeout for automatic locking
+- **Biometric / PIN Lock** - Optional additional authentication layer
+- **No Clipboard Exposure** - Codes are displayed but never copied insecurely
+- **No Logging** - Secrets never appear in logs or crash reports
 
 ### 📱 Phone Features
 
-- **QR Code Scanning** — Easy account setup by scanning standard QR codes
-- **Large OTP Display** — Clear, readable codes with countdown timer
-- **Account Management** — Organize and search your accounts
-- **Backup Status Indicator** — See when your data was last backed up
-- **"Send to Watch" Action** — One-tap sync to your Wear OS device
-- **Settings & Preferences** — Customize behavior to your needs
+- **QR Code Scanning** - Easy account setup by scanning standard QR codes
+- **Large OTP Display** - Clear, readable codes with countdown timer
+- **Account Management** - Organize and search your accounts
+- **Backup Status Indicator** - See when your data was last backed up
+- **"Send to Watch" Action** - One-tap sync to your Wear OS device
+- **Settings & Preferences** - Customize behavior to your needs
 
 ### ⌚ Watch Features
 
-- **Large OTP Display** — Optimized for quick glances
-- **Circular Timer Indicator** — Visual countdown for TOTP codes
-- **Swipe Navigation** — Quickly move between accounts
-- **Minimal Taps** — Access codes with minimal interaction
-- **High Contrast UI** — Readable in all lighting conditions
-- **No Phone Required** — Generate codes even when phone is off
+- **Large OTP Display** - Optimized for quick glances
+- **Circular Timer Indicator** - Visual countdown for TOTP codes
+- **Swipe Navigation** - Quickly move between accounts
+- **Minimal Taps** - Access codes with minimal interaction
+- **High Contrast UI** - Readable in all lighting conditions
+- **No Phone Required** - Generate codes even when phone is off
 
 ### 🔄 Sync & Backup
 
-- **One-Time Encrypted Sync** — Transfer secrets to watch securely
-- **Android Auto Backup** — Automatic encrypted backup via Google
-- **Seamless Restore** — Get your accounts back on new devices
-- **No Manual Export** — Eliminates insecure secret handling
+- **One-Time Encrypted Sync** - Transfer secrets to watch securely
+- **Android Auto Backup** - Automatic encrypted backup via Google
+- **Seamless Restore** - Get your accounts back on new devices
+- **No Manual Export** - Eliminates insecure secret handling
 
 ---
 
@@ -188,10 +188,10 @@ NomaKey works with all major services including:
 
 ### Key Architecture Principles
 
-1. **Shared Core Logic** — OTP generation, encryption, and data models are shared between phone and watch
-2. **Device-Specific UI** — Each platform has optimized user interface code
-3. **One-Time Sync** — Secrets are transferred once, then devices operate independently
-4. **No Persistent Connection** — After sync, no communication is needed
+1. **Shared Core Logic** - OTP generation, encryption, and data models are shared between phone and watch
+2. **Device-Specific UI** - Each platform has optimized user interface code
+3. **One-Time Sync** - Secrets are transferred once, then devices operate independently
+4. **No Persistent Connection** - After sync, no communication is needed
 
 ---
 
@@ -203,11 +203,11 @@ We use Google's official **Wear OS Data Layer API** for device communication.
 
 #### Why This Technology?
 
-✅ **Automatic Transport** — Works over Bluetooth, Wi-Fi, or LTE automatically  
-✅ **Secure** — Built-in encryption and authentication  
-✅ **Play Store Approved** — Official Google solution, no policy issues  
-✅ **Handles Disconnections** — Automatic retry and queuing  
-✅ **No Custom Networking** — No complex pairing or connection management  
+✅ **Automatic Transport** - Works over Bluetooth, Wi-Fi, or LTE automatically  
+✅ **Secure** - Built-in encryption and authentication  
+✅ **Play Store Approved** - Official Google solution, no policy issues  
+✅ **Handles Disconnections** - Automatic retry and queuing  
+✅ **No Custom Networking** - No complex pairing or connection management  
 
 #### Sync Model
 
@@ -260,10 +260,10 @@ Both phone and watch use identical security measures:
 
 #### Security Guarantees
 
-✅ **No Plaintext Secrets** — Secrets are never stored unencrypted  
-✅ **Hardware Protection** — Uses Android Keystore for key management  
-✅ **Memory Protection** — Sensitive data cleared from memory after use  
-✅ **Root Protection** — Additional checks on rooted/compromised devices  
+✅ **No Plaintext Secrets** - Secrets are never stored unencrypted  
+✅ **Hardware Protection** - Uses Android Keystore for key management  
+✅ **Memory Protection** - Sensitive data cleared from memory after use  
+✅ **Root Protection** - Additional checks on rooted/compromised devices  
 
 ---
 
@@ -297,9 +297,9 @@ When you get a new phone:
 
 1. **Install NomaKey** from Play Store
 2. **Android Auto-Restores** your encrypted data
-3. **Open NomaKey** — Your accounts are already there
+3. **Open NomaKey** - Your accounts are already there
 4. **Optional:** Send secrets to your watch (one-time sync)
-5. **Done** — Both devices work independently again
+5. **Done** - Both devices work independently again
 
 ---
 
@@ -325,18 +325,18 @@ NomaKey is built with modern, official Android technologies chosen for speed, re
 
 To accelerate development, we use:
 
-- **Material 3 Compose Components** — Pre-built UI components
-- **Accompanist Libraries** — Pager, animations, system UI control
-- **Compose Destinations** — Simplified navigation
-- **Compose Testing** — Built-in testing support
+- **Material 3 Compose Components** - Pre-built UI components
+- **Accompanist Libraries** - Pager, animations, system UI control
+- **Compose Destinations** - Simplified navigation
+- **Compose Testing** - Built-in testing support
 
 ### Benefits of This Stack
 
-✅ **Single UI Paradigm** — Compose everywhere reduces context switching  
-✅ **Less Boilerplate** — More features with less code  
-✅ **Faster Development** — Rapid iteration and testing  
-✅ **Easier Maintenance** — Modern, well-documented APIs  
-✅ **Best Wear OS Support** — Official Google technology  
+✅ **Single UI Paradigm** - Compose everywhere reduces context switching  
+✅ **Less Boilerplate** - More features with less code  
+✅ **Faster Development** - Rapid iteration and testing  
+✅ **Easier Maintenance** - Modern, well-documented APIs  
+✅ **Best Wear OS Support** - Official Google technology  
 
 ---
 
@@ -411,10 +411,10 @@ Core logic is shared. Only UI and device-specific features differ.
 
 ### How NomaKey Handles Time
 
-✅ **Uses System Time** — `System.currentTimeMillis()`  
-✅ **Detects Time Drift** — Warns if device time appears significantly incorrect  
-✅ **No Internet Time Sync** — Not required; relies on device clock  
-⚠️ **User Responsibility** — Device automatic time sync should be enabled  
+✅ **Uses System Time** - `System.currentTimeMillis()`  
+✅ **Detects Time Drift** - Warns if device time appears significantly incorrect  
+✅ **No Internet Time Sync** - Not required; relies on device clock  
+⚠️ **User Responsibility** - Device automatic time sync should be enabled  
 
 ### Why This Matters
 
@@ -442,11 +442,11 @@ If your device time is wrong by more than 30 seconds, OTP codes may not match th
 
 ### Design Principles
 
-- **Glanceability** — See codes instantly without deep navigation
-- **High Contrast** — Readable in all lighting conditions
-- **Minimal Taps** — Complete tasks in 1-2 taps whenever possible
-- **Accessibility** — Support for TalkBack and large text
-- **Material Design 3** — Modern, familiar Android design language
+- **Glanceability** - See codes instantly without deep navigation
+- **High Contrast** - Readable in all lighting conditions
+- **Minimal Taps** - Complete tasks in 1-2 taps whenever possible
+- **Accessibility** - Support for TalkBack and large text
+- **Material Design 3** - Modern, familiar Android design language
 
 ---
 
@@ -469,16 +469,16 @@ NomaKey is designed with **privacy by default**:
 
 NomaKey is designed for **transparent Play Store approval**:
 
-✅ **No Dangerous Permissions** — Only camera (for QR scanning) and local storage  
-✅ **Clear Privacy Policy** — Honest declaration of data practices  
-✅ **Accurate Data Use Declaration** — Google Play Data Safety form completed correctly  
-✅ **Encryption Disclosure** — Uses strong encryption (reportable in some regions)  
+✅ **No Dangerous Permissions** - Only camera (for QR scanning) and local storage  
+✅ **Clear Privacy Policy** - Honest declaration of data practices  
+✅ **Accurate Data Use Declaration** - Google Play Data Safety form completed correctly  
+✅ **Encryption Disclosure** - Uses strong encryption (reportable in some regions)  
 
 ### Regulatory Compliance
 
-- **GDPR Compliant** — No personal data processing
-- **CCPA Compliant** — No data sale or tracking
-- **SOC 2 Friendly** — Suitable for enterprise security audits
+- **GDPR Compliant** - No personal data processing
+- **CCPA Compliant** - No data sale or tracking
+- **SOC 2 Friendly** - Suitable for enterprise security audits
 
 ---
 
@@ -534,11 +534,11 @@ Potential features under consideration:
 
 To build and run NomaKey, you need:
 
-- **Android Studio** — Latest stable version (Hedgehog or newer)
-- **Kotlin** — 1.9.0+ (included with Android Studio)
-- **Jetpack Compose** — Knowledge of declarative UI
-- **Wear OS SDK** — Install via Android Studio SDK Manager
-- **Physical Devices** — Emulators work, but testing on real hardware is recommended
+- **Android Studio** - Latest stable version (Hedgehog or newer)
+- **Kotlin** - 1.9.0+ (included with Android Studio)
+- **Jetpack Compose** - Knowledge of declarative UI
+- **Wear OS SDK** - Install via Android Studio SDK Manager
+- **Physical Devices** - Emulators work, but testing on real hardware is recommended
 
 ### Required Dependencies
 
@@ -621,6 +621,25 @@ All contributions must align with our core principles: local-first, privacy-focu
 
 ---
 
+## Implementation Status
+
+| Feature | Status |
+|---------|--------|
+| TOTP/HOTP generation (`:core`) | Implemented |
+| Encrypted account storage + schema versioning | Implemented |
+| Phone account list with live codes | Implemented |
+| QR scan + manual entry + import | Implemented |
+| App lock (PIN/biometric) + screenshot block | Implemented |
+| Settings, backup status, encrypted export/import | Implemented |
+| Wear OS module + phone sync | Implemented |
+| Unit tests + GitHub Actions CI | Implemented |
+| Tablet UI / desktop companion / iOS | Planned (roadmap) |
+| Plugin architecture | Planned (roadmap) |
+
+**Modules in repo:** `:core`, `:phone`, `:watch`
+
+---
+
 ## License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for complete details.
@@ -639,10 +658,10 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 NomaKey is built on the shoulders of giants:
 
-- **Android Open Source Project** — For the platform
-- **Jetpack Compose Team** — For the modern UI framework
-- **RFC Authors** — For standardizing TOTP/HOTP
-- **Security Researchers** — For continuous improvement of Android security
+- **Android Open Source Project** - For the platform
+- **Jetpack Compose Team** - For the modern UI framework
+- **RFC Authors** - For standardizing TOTP/HOTP
+- **Security Researchers** - For continuous improvement of Android security
 
 ---
 

@@ -8,7 +8,7 @@ import androidx.security.crypto.MasterKey
  * Manager for secure storage using EncryptedSharedPreferences
  * All secrets are encrypted with AES-256-GCM
  */
-class KeystoreManager(private val context: Context) {
+class KeystoreManager(private val context: Context) : KeystoreStorage {
 
     private val masterKey by lazy {
         MasterKey.Builder(context)
@@ -29,35 +29,35 @@ class KeystoreManager(private val context: Context) {
     /**
      * Store encrypted value
      */
-    fun putString(key: String, value: String) {
+    override fun putString(key: String, value: String) {
         encryptedPrefs.edit().putString(key, value).apply()
     }
 
     /**
      * Retrieve encrypted value
      */
-    fun getString(key: String, defaultValue: String? = null): String? {
+    override fun getString(key: String, defaultValue: String?): String? {
         return encryptedPrefs.getString(key, defaultValue)
     }
 
     /**
      * Remove encrypted value
      */
-    fun remove(key: String) {
+    override fun remove(key: String) {
         encryptedPrefs.edit().remove(key).apply()
     }
 
     /**
      * Clear all encrypted data
      */
-    fun clear() {
+    override fun clear() {
         encryptedPrefs.edit().clear().apply()
     }
 
     /**
      * Check if key exists
      */
-    fun contains(key: String): Boolean {
+    override fun contains(key: String): Boolean {
         return encryptedPrefs.contains(key)
     }
 

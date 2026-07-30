@@ -1,0 +1,5 @@
+buildUponDefaultConfig = true
+allRules = false
+
+config:
+  - detekt-config.yml

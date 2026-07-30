@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">NomaKey</string>
+    <string name="account_list_title">Cuentas</string>
+    <string name="add_account">Agregar cuenta</string>
+    <string name="settings">Configuración</string>
+    <string name="scan_qr_code">Escanear código QR</string>
+    <string name="manual_entry">Entrada manual</string>
+    <string name="account_name">Nombre de cuenta</string>
+    <string name="issuer">Emisor</string>
+    <string name="secret_key">Clave secreta</string>
+    <string name="send_to_watch">Enviar al reloj</string>
+    <string name="backup_status">Estado de respaldo</string>
+    <string name="camera_permission_required">Se requiere permiso de cámara para escanear códigos QR</string>
+</resources>

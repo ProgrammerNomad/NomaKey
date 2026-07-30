@@ -18,4 +18,5 @@ rootProject.name = "NomaKey"
 
 include(":core")
 include(":phone")
+include(":watch")
 

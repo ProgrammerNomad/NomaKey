@@ -13,7 +13,10 @@ data class Account(
     val period: Int = 30, // For TOTP
     val counter: Long = 0, // For HOTP
     val algorithm: Algorithm = Algorithm.SHA1,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val group: String? = null,
+    val tags: List<String> = emptyList(),
+    val iconKey: String? = null
 )
 
 /**
@@ -32,11 +35,9 @@ enum class Algorithm {
     SHA256,
     SHA512;
 
-    fun getHmacAlgorithm(): String = when(this) {
+    fun getHmacAlgorithm(): String = when (this) {
         SHA1 -> "HmacSHA1"
         SHA256 -> "HmacSHA256"
         SHA512 -> "HmacSHA512"
     }
 }
-
-

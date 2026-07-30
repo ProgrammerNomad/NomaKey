@@ -1,0 +1,8 @@
+naming:
+  FunctionNaming:
+    active: false
+
+style:
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
