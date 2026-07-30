@@ -77,6 +77,11 @@ class SettingsViewModel(
         }
     }
 
+    fun syncNow() {
+        watchSyncManager.sendAllAccounts()
+        refresh()
+    }
+
     fun importBackup(password: String, json: String) {
         viewModelScope.launch {
             backupManager.importEncrypted(password, json)
@@ -86,6 +91,17 @@ class SettingsViewModel(
                 .onFailure { error ->
                     _uiState.update { it.copy(importMessage = error.message) }
                 }
+        }
+    }
+
+    fun getDiagnosticsText(): String {
+        val count = accountRepository.getAllAccounts().getOrNull()?.size ?: 0
+        return buildString {
+            appendLine("NomaKey Diagnostics")
+            appendLine("Accounts: $count")
+            appendLine("Backup: ${backupManager.getBackupStatusMessage()}")
+            appendLine("Watch: ${watchSyncManager.getLastSyncMessage()}")
+            appendLine("App lock: ${appLockManager.isAppLockEnabled()}")
         }
     }
 }

@@ -8,23 +8,19 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nomakey.authenticator.NomaKeyApplication
 import com.nomakey.authenticator.core.model.Algorithm
 import com.nomakey.authenticator.core.model.OtpType
-import com.nomakey.authenticator.import.AuthenticatorImportParser
 import com.nomakey.authenticator.qr.QrScanner
-import com.nomakey.authenticator.ui.viewmodel.AddAccountViewModel
-import com.nomakey.authenticator.ui.viewmodel.ViewModelFactory
+import com.nomakey.authenticator.ui.components.NomaPrimaryButton
+import com.nomakey.authenticator.ui.theme.NomaSpacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddAccountScreen(
+    isSaving: Boolean,
+    errorMessage: String?,
     onBack: () -> Unit,
-    onAccountSaved: () -> Unit,
-    onSaveFromQr: (String, () -> Unit) -> Unit,
+    onQrScanned: (String) -> Unit,
     onSaveManual: (
         issuer: String,
         accountName: String,
@@ -36,10 +32,11 @@ fun AddAccountScreen(
         group: String?,
         tags: String,
         onSuccess: () -> Unit
-    ) -> Unit
+    ) -> Unit,
+    onAccountSaved: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Scan QR", "Manual", "Import")
+    val tabs = listOf("Scan QR", "Manual")
 
     var issuer by remember { mutableStateOf("") }
     var accountName by remember { mutableStateOf("") }
@@ -50,18 +47,6 @@ fun AddAccountScreen(
     var algorithm by remember { mutableStateOf(Algorithm.SHA1) }
     var group by remember { mutableStateOf("") }
     var tags by remember { mutableStateOf("") }
-    var importText by remember { mutableStateOf("") }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
-
-    val viewModel: AddAccountViewModel = viewModel(
-        factory = ViewModelFactory(NomaKeyApplication.instance.accountRepository)
-    )
-    val uiState by viewModel.uiState.collectAsState()
-    val context = LocalContext.current
-
-    LaunchedEffect(uiState.errorMessage) {
-        errorMessage = uiState.errorMessage
-    }
 
     Scaffold(
         topBar = {
@@ -94,7 +79,7 @@ fun AddAccountScreen(
                 Text(
                     text = msg,
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(NomaSpacing.md)
                 )
             }
 
@@ -104,23 +89,7 @@ fun AddAccountScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        onQrScanned = { uri ->
-                            if (uri.startsWith("otpauth-migration://")) {
-                                AuthenticatorImportParser.parseGoogleAuthenticatorMigration(uri)
-                                    .onSuccess { accounts ->
-                                        accounts.forEach { account ->
-                                            NomaKeyApplication.instance.accountRepository
-                                                .saveAccount(account)
-                                        }
-                                        onAccountSaved()
-                                    }
-                                    .onFailure { error ->
-                                        errorMessage = error.message
-                                    }
-                            } else {
-                                onSaveFromQr(uri, onAccountSaved)
-                            }
-                        }
+                        onQrScanned = onQrScanned
                     )
                 }
                 1 -> {
@@ -128,8 +97,8 @@ fun AddAccountScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                            .padding(NomaSpacing.md),
+                        verticalArrangement = Arrangement.spacedBy(NomaSpacing.sm)
                     ) {
                         OutlinedTextField(
                             value = issuer,
@@ -162,7 +131,7 @@ fun AddAccountScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
 
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(NomaSpacing.sm)) {
                             FilterChip(
                                 selected = otpType == OtpType.TOTP,
                                 onClick = { otpType = OtpType.TOTP },
@@ -175,62 +144,18 @@ fun AddAccountScreen(
                             )
                         }
 
-                        Button(
+                        NomaPrimaryButton(
+                            text = if (isSaving) "Saving..." else "Save Account",
                             onClick = {
                                 onSaveManual(
                                     issuer, accountName, secret, otpType,
                                     digits, period, algorithm, group, tags, onAccountSaved
                                 )
                             },
-                            enabled = !uiState.isSaving,
+                            enabled = !isSaving && secret.isNotBlank(),
+                            loading = isSaving,
                             modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(if (uiState.isSaving) "Saving..." else "Save Account")
-                        }
-                    }
-                }
-                2 -> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text("Paste Aegis JSON export or Google migration URI")
-                        OutlinedTextField(
-                            value = importText,
-                            onValueChange = { importText = it },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f),
-                            minLines = 8
                         )
-                        Button(
-                            onClick = {
-                                if (importText.startsWith("otpauth-migration://")) {
-                                    AuthenticatorImportParser.parseGoogleAuthenticatorMigration(importText)
-                                        .onSuccess { accounts ->
-                                            accounts.forEach {
-                                                NomaKeyApplication.instance.accountRepository.saveAccount(it)
-                                            }
-                                            onAccountSaved()
-                                        }
-                                        .onFailure { errorMessage = it.message }
-                                } else {
-                                    AuthenticatorImportParser.parseAegisJson(importText)
-                                        .onSuccess { accounts ->
-                                            accounts.forEach {
-                                                NomaKeyApplication.instance.accountRepository.saveAccount(it)
-                                            }
-                                            onAccountSaved()
-                                        }
-                                        .onFailure { errorMessage = it.message }
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("Import")
-                        }
                     }
                 }
             }

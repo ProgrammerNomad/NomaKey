@@ -1,0 +1,85 @@
+package com.nomakey.authenticator.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import com.nomakey.authenticator.ui.components.NomaCard
+import com.nomakey.authenticator.ui.components.NomaPrimaryButton
+import com.nomakey.authenticator.ui.theme.NomaSpacing
+import kotlinx.coroutines.delay
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExportQrScreen(
+    exportMessage: String?,
+    onBack: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var secondsRemaining by remember { mutableIntStateOf(120) }
+
+    LaunchedEffect(Unit) {
+        while (secondsRemaining > 0) {
+            delay(1_000)
+            secondsRemaining--
+        }
+    }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = { Text("Export complete") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(NomaSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(NomaSpacing.md)
+        ) {
+            NomaCard {
+                Text(
+                    text = "⚠ Keep your backup file secure",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+                Spacer(Modifier.height(NomaSpacing.sm))
+                Text(
+                    text = "Anyone with the file and password can access your accounts. Store it safely and delete temporary copies.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            exportMessage?.let {
+                NomaCard {
+                    Text(text = it, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+
+            Text(
+                text = "This screen closes in ${secondsRemaining}s",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(Modifier.weight(1f))
+
+            NomaPrimaryButton(
+                text = "Done",
+                onClick = onDone,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}

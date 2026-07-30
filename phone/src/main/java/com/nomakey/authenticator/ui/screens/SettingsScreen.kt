@@ -1,16 +1,20 @@
 package com.nomakey.authenticator.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.nomakey.authenticator.BuildConfig
+import androidx.compose.ui.platform.LocalContext
 import com.nomakey.authenticator.security.RootDetector
+import com.nomakey.authenticator.ui.components.NomaCard
+import com.nomakey.authenticator.ui.theme.NomaSpacing
 import com.nomakey.authenticator.ui.viewmodel.SettingsUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -21,13 +25,14 @@ fun SettingsScreen(
     onAppLockEnabledChange: (Boolean) -> Unit,
     onAutoLockTimeoutChange: (Int) -> Unit,
     onScreenshotBlockChange: (Boolean) -> Unit,
-    onExportBackup: (String) -> Unit,
-    onImportBackup: (String, String) -> Unit
+    onNavigateBackup: () -> Unit,
+    onNavigateExport: () -> Unit,
+    onNavigateSecurityHealth: () -> Unit,
+    onNavigateDevices: () -> Unit,
+    onNavigateAbout: () -> Unit,
+    onNavigateImport: () -> Unit
 ) {
-    var exportPassword by remember { mutableStateOf("") }
-    var importPassword by remember { mutableStateOf("") }
-    var importPayload by remember { mutableStateOf("") }
-    val rootWarning = RootDetector.getWarningMessage(androidx.compose.ui.platform.LocalContext.current)
+    val rootWarning = RootDetector.getWarningMessage(LocalContext.current)
 
     Scaffold(
         topBar = {
@@ -46,30 +51,18 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(NomaSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(NomaSpacing.md)
         ) {
             rootWarning?.let {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                    Text(it, modifier = Modifier.padding(12.dp))
+                NomaCard {
+                    Text(it, color = MaterialTheme.colorScheme.error)
                 }
             }
 
             Text("Security", style = MaterialTheme.typography.titleMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text("App lock")
-                Switch(checked = uiState.appLockEnabled, onCheckedChange = onAppLockEnabledChange)
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text("Block screenshots")
-                Switch(checked = uiState.screenshotBlockEnabled, onCheckedChange = onScreenshotBlockChange)
-            }
+            SettingsSwitchRow("App lock", uiState.appLockEnabled, onAppLockEnabledChange)
+            SettingsSwitchRow("Block screenshots", uiState.screenshotBlockEnabled, onScreenshotBlockChange)
             Text("Auto-lock timeout: ${uiState.autoLockTimeoutMinutes} min")
             Slider(
                 value = uiState.autoLockTimeoutMinutes.toFloat(),
@@ -80,54 +73,57 @@ fun SettingsScreen(
 
             Divider()
 
-            Text("Backup", style = MaterialTheme.typography.titleMedium)
-            Text(uiState.backupMessage)
-            Text(uiState.lastSyncMessage, style = MaterialTheme.typography.bodySmall)
+            Text("Data", style = MaterialTheme.typography.titleMedium)
+            SettingsNavRow("Backup & restore", uiState.backupMessage, onNavigateBackup)
+            SettingsNavRow("Export accounts", "Encrypted backup file", onNavigateExport)
+            SettingsNavRow("Import accounts", "From backup or migration", onNavigateImport)
 
-            Text("Encrypted export (manual backup)", style = MaterialTheme.typography.titleSmall)
-            OutlinedTextField(
-                value = exportPassword,
-                onValueChange = { exportPassword = it },
-                label = { Text("Export password") },
-                modifier = Modifier.fillMaxWidth()
-            )
-            Button(
-                onClick = { onExportBackup(exportPassword) },
-                enabled = exportPassword.length >= 8,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Export")
-            }
-            uiState.exportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            Divider()
 
-            Text("Encrypted import", style = MaterialTheme.typography.titleSmall)
-            OutlinedTextField(
-                value = importPassword,
-                onValueChange = { importPassword = it },
-                label = { Text("Import password") },
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = importPayload,
-                onValueChange = { importPayload = it },
-                label = { Text("Backup JSON") },
-                modifier = Modifier.fillMaxWidth(),
-                minLines = 4
-            )
-            Button(
-                onClick = { onImportBackup(importPassword, importPayload) },
-                enabled = importPassword.isNotEmpty() && importPayload.isNotEmpty(),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Import")
-            }
-            uiState.importMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            Text("Health", style = MaterialTheme.typography.titleMedium)
+            SettingsNavRow("Security health", "Review your setup", onNavigateSecurityHealth)
+            SettingsNavRow("Watch & devices", uiState.lastSyncMessage, onNavigateDevices)
 
             Divider()
 
             Text("About", style = MaterialTheme.typography.titleMedium)
-            Text("NomaKey Authenticator v${BuildConfig.VERSION_NAME}")
-            Text("Offline-first 2FA for Android & Wear OS")
+            SettingsNavRow("About & diagnostics", "Version and debug info", onNavigateAbout)
         }
     }
+}
+
+@Composable
+private fun SettingsSwitchRow(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = NomaSpacing.xs),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label)
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+@Composable
+private fun SettingsNavRow(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(subtitle, style = MaterialTheme.typography.bodySmall) },
+        trailingContent = {
+            Icon(Icons.Default.ChevronRight, contentDescription = null)
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+    )
 }

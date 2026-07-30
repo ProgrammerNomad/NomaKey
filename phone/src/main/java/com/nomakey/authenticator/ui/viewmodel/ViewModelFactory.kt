@@ -28,6 +28,8 @@ class ViewModelFactory(
                     requireNotNull(backupManager),
                     requireNotNull(watchSyncManager)
                 ) as T
+            modelClass.isAssignableFrom(SecurityHealthViewModel::class.java) ->
+                SecurityHealthViewModel(requireNotNull(appLockManager)) as T
             else -> throw IllegalArgumentException("Unknown ViewModel: ${modelClass.name}")
         }
     }

@@ -10,6 +10,7 @@
   <a href="#core-philosophy--trust-model">Philosophy</a> •
   <a href="#features">Features</a> •
   <a href="#architecture">Architecture</a> •
+  <a href="#documentation">Documentation</a> •
   <a href="#technology-stack">Tech Stack</a> •
   <a href="#getting-started">Getting Started</a>
 </p>
@@ -525,6 +526,16 @@ Potential features under consideration:
 - [ ] Plugin architecture for extensions
 
 **Note:** All future features must maintain our core principles: local-first, no custom servers, and privacy-focused.
+
+---
+
+## Documentation
+
+Identity Security Hub specification (68 documents): [docs/README.md](docs/README.md)
+
+- Process: [Documentation-Driven Development](docs/DDD-WORKFLOW.md)
+- Differentiator: [Device Awareness](docs/00-product/68-device-awareness.md)
+- Phone · [Home](docs/02-phone/31-phone-home.md) · Wear · [Watch Home](docs/03-wear/36-wear-home.md)
 
 ---
 

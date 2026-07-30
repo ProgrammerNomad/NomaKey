@@ -3,32 +3,33 @@ package com.nomakey.authenticator.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.DismissDirection
 import androidx.compose.material.DismissValue
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.SwipeToDismiss
 import androidx.compose.material.rememberDismissState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.nomakey.authenticator.core.model.Account
 import com.nomakey.authenticator.core.model.Algorithm
 import com.nomakey.authenticator.core.model.OtpType
 import com.nomakey.authenticator.core.otp.Base32
 import com.nomakey.authenticator.core.otp.HotpGenerator
 import com.nomakey.authenticator.core.otp.TotpGenerator
+import com.nomakey.authenticator.security.ClipboardHelper
+import com.nomakey.authenticator.ui.components.*
 import com.nomakey.authenticator.ui.theme.NomaKeyTheme
-import kotlinx.coroutines.delay
+import com.nomakey.authenticator.ui.theme.NomaSpacing
+import com.nomakey.authenticator.util.TimeDriftChecker
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterialApi::class)
 @Composable
@@ -41,15 +42,22 @@ fun AccountListScreen(
     onAddAccountClick: () -> Unit,
     onAccountClick: (Account) -> Unit,
     onDeleteAccount: (String) -> Unit,
+    onUndoDelete: () -> Unit,
+    onClearUndo: () -> Unit,
     onSettingsClick: () -> Unit,
     onDismissError: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    var driftDismissed by remember { mutableStateOf(false) }
+    val driftWarning = remember { TimeDriftChecker.getDriftWarning(null) }
     val pendingDeleteId = remember { mutableStateOf<String?>(null) }
-    val driftWarning = remember { com.nomakey.authenticator.util.TimeDriftChecker.getDriftWarning(null) }
 
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("NomaKey") },
@@ -78,49 +86,32 @@ fun AccountListScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = onSearchQueryChange,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                placeholder = { Text("Search accounts") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                singleLine = true
+            NomaSearchBar(
+                query = searchQuery,
+                onQueryChange = onSearchQueryChange,
+                modifier = Modifier.padding(horizontal = NomaSpacing.md, vertical = NomaSpacing.sm)
             )
 
-            driftWarning?.let { warning ->
-                Text(
-                    text = warning,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.bodySmall
+            if (!driftDismissed && driftWarning != null) {
+                NomaSecurityBanner(
+                    message = driftWarning,
+                    actionLabel = "Settings",
+                    onAction = onSettingsClick,
+                    onDismiss = { driftDismissed = true },
+                    severity = BannerSeverity.Warning,
+                    modifier = Modifier.padding(horizontal = NomaSpacing.md, vertical = NomaSpacing.xs)
                 )
             }
 
             errorMessage?.let { message ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer
-                    )
-                ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = message,
-                            modifier = Modifier.weight(1f),
-                            color = MaterialTheme.colorScheme.onErrorContainer
-                        )
-                        TextButton(onClick = onDismissError) {
-                            Text("Dismiss")
-                        }
-                    }
-                }
+                NomaSecurityBanner(
+                    message = message,
+                    actionLabel = "Dismiss",
+                    onAction = onDismissError,
+                    onDismiss = onDismissError,
+                    severity = BannerSeverity.Error,
+                    modifier = Modifier.padding(horizontal = NomaSpacing.md, vertical = NomaSpacing.xs)
+                )
             }
 
             when {
@@ -129,12 +120,17 @@ fun AccountListScreen(
                         CircularProgressIndicator()
                     }
                 }
-                accounts.isEmpty() -> EmptyState()
+                accounts.isEmpty() -> {
+                    NomaEmptyState(
+                        title = "No Accounts Yet",
+                        description = "Tap the + button to add your first authenticator account"
+                    )
+                }
                 else -> {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        contentPadding = PaddingValues(NomaSpacing.md),
+                        verticalArrangement = Arrangement.spacedBy(NomaSpacing.sm)
                     ) {
                         items(accounts, key = { it.id }) { account ->
                             val swipeDismissState = rememberDismissState(
@@ -154,7 +150,7 @@ fun AccountListScreen(
                                     Box(
                                         Modifier
                                             .fillMaxSize()
-                                            .padding(horizontal = 16.dp),
+                                            .padding(horizontal = NomaSpacing.md),
                                         contentAlignment = Alignment.CenterEnd
                                     ) {
                                         Icon(
@@ -165,8 +161,11 @@ fun AccountListScreen(
                                     }
                                 },
                                 dismissContent = {
-                                    AccountItem(
+                                    AccountOtpItem(
                                         account = account,
+                                        onCopy = { code ->
+                                            ClipboardHelper.copyOtp(context, code)
+                                        },
                                         onClick = { onAccountClick(account) }
                                     )
                                 }
@@ -182,59 +181,42 @@ fun AccountListScreen(
         AlertDialog(
             onDismissRequest = { pendingDeleteId.value = null },
             title = { Text("Delete account?") },
-            text = { Text("This cannot be undone.") },
+            text = { Text("You can undo this within 5 seconds.") },
             confirmButton = {
-                TextButton(onClick = {
-                    onDeleteAccount(accountId)
-                    pendingDeleteId.value = null
-                }) {
-                    Text("Delete")
-                }
+                NomaTextButton(
+                    text = "Delete",
+                    onClick = {
+                        onDeleteAccount(accountId)
+                        pendingDeleteId.value = null
+                        scope.launch {
+                            val result = snackbarHostState.showSnackbar(
+                                message = "Account deleted",
+                                actionLabel = "Undo",
+                                duration = SnackbarDuration.Long
+                            )
+                            when (result) {
+                                SnackbarResult.ActionPerformed -> onUndoDelete()
+                                SnackbarResult.Dismissed -> onClearUndo()
+                            }
+                        }
+                    }
+                )
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeleteId.value = null }) {
-                    Text("Cancel")
-                }
+                NomaTextButton(text = "Cancel", onClick = { pendingDeleteId.value = null })
             }
         )
     }
 }
 
 @Composable
-private fun EmptyState(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(text = "🔐", style = MaterialTheme.typography.displayLarge)
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = "No Accounts Yet",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "Tap the + button to add your first authenticator account",
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun AccountItem(
+private fun AccountOtpItem(
     account: Account,
+    onCopy: (String) -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var currentCode by remember(account.id) { mutableStateOf("------") }
-    var remainingSeconds by remember(account.id) { mutableStateOf(account.period) }
 
     LaunchedEffect(account.id, account.otpType, account.period, account.counter) {
         while (true) {
@@ -247,8 +229,7 @@ private fun AccountItem(
                         digits = account.digits,
                         algorithm = account.algorithm.getHmacAlgorithm()
                     )
-                    remainingSeconds = TotpGenerator.getRemainingSeconds(period = account.period)
-                    delay(1_000)
+                    kotlinx.coroutines.delay(1_000)
                 } else {
                     currentCode = HotpGenerator.generate(
                         secret = secret,
@@ -265,57 +246,12 @@ private fun AccountItem(
         }
     }
 
-    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            account.group?.let { group ->
-                Text(
-                    text = group,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-            }
-            Text(
-                text = account.issuer.ifBlank { account.accountName },
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-            if (account.accountName.isNotBlank() && account.issuer.isNotBlank()) {
-                Text(
-                    text = account.accountName,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = currentCode.chunked(3).joinToString(" "),
-                    style = MaterialTheme.typography.headlineLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                if (account.otpType == OtpType.TOTP) {
-                    CircularProgressIndicator(
-                        progress = remainingSeconds.toFloat() / account.period,
-                        modifier = Modifier.size(32.dp),
-                        strokeWidth = 3.dp
-                    )
-                } else {
-                    Text(
-                        text = "HOTP",
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                }
-            }
-        }
-    }
+    NomaOTPCard(
+        account = account,
+        onCopy = { onCopy(currentCode) },
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth()
+    )
 }
 
 @Preview(showBackground = true)
@@ -340,6 +276,8 @@ fun AccountListScreenPreview() {
             onAddAccountClick = {},
             onAccountClick = {},
             onDeleteAccount = {},
+            onUndoDelete = {},
+            onClearUndo = {},
             onSettingsClick = {},
             onDismissError = {}
         )

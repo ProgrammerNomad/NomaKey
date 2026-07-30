@@ -9,10 +9,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import com.nomakey.authenticator.NomaKeyApplication
 import com.nomakey.authenticator.security.BiometricAuth
+import com.nomakey.authenticator.ui.components.NomaOutlinedButton
+import com.nomakey.authenticator.ui.components.NomaPrimaryButton
+import com.nomakey.authenticator.ui.theme.NomaSpacing
 
 @Composable
 fun LockScreen(
@@ -43,18 +45,26 @@ fun LockScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .padding(NomaSpacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text("🔐", style = MaterialTheme.typography.displayLarge)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(NomaSpacing.md))
         Text(
-            text = if (setupPin) "Set up PIN" else "Enter PIN",
+            text = "Unlock NomaKey",
             style = MaterialTheme.typography.headlineMedium
         )
+        if (setupPin) {
+            Spacer(Modifier.height(NomaSpacing.xs))
+            Text(
+                text = "Set up a PIN to protect your codes",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(NomaSpacing.lg))
 
         OutlinedTextField(
             value = pin,
@@ -66,7 +76,7 @@ fun LockScreen(
         )
 
         if (setupPin) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(NomaSpacing.sm))
             OutlinedTextField(
                 value = confirmPin,
                 onValueChange = { if (it.length <= 6) confirmPin = it },
@@ -78,22 +88,23 @@ fun LockScreen(
         }
 
         errorMessage?.let {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(NomaSpacing.sm))
             Text(it, color = MaterialTheme.colorScheme.error)
         }
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(NomaSpacing.lg))
 
-        Button(
+        NomaPrimaryButton(
+            text = if (setupPin) "Save PIN" else "Unlock",
             onClick = {
                 if (setupPin) {
                     if (pin.length < 4) {
                         errorMessage = "PIN must be at least 4 digits"
-                        return@Button
+                        return@NomaPrimaryButton
                     }
                     if (pin != confirmPin) {
                         errorMessage = "PINs do not match"
-                        return@Button
+                        return@NomaPrimaryButton
                     }
                     appLockManager.setPin(pin)
                     appLockManager.recordUnlock()
@@ -108,13 +119,12 @@ fun LockScreen(
                 }
             },
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(if (setupPin) "Save PIN" else "Unlock")
-        }
+        )
 
         if (!setupPin && BiometricAuth.canAuthenticate(context as FragmentActivity)) {
-            Spacer(Modifier.height(12.dp))
-            OutlinedButton(
+            Spacer(Modifier.height(NomaSpacing.sm))
+            NomaOutlinedButton(
+                text = "Use biometrics",
                 onClick = {
                     BiometricAuth.authenticate(
                         activity = context,
@@ -128,9 +138,7 @@ fun LockScreen(
                     )
                 },
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Use biometrics")
-            }
+            )
         }
     }
 }

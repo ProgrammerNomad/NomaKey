@@ -64,8 +64,10 @@ class AccountListViewModel(
 
     fun deleteAccount(id: String) {
         viewModelScope.launch {
+            val removed = allAccounts.find { it.id == id }
             repository.deleteAccount(id)
                 .onSuccess {
+                    lastDeletedAccount = removed
                     allAccounts = allAccounts.filter { it.id != id }
                     applyFilter()
                 }
@@ -73,6 +75,22 @@ class AccountListViewModel(
                     _uiState.update { it.copy(errorMessage = error.message) }
                 }
         }
+    }
+
+    private var lastDeletedAccount: Account? = null
+
+    fun undoDelete() {
+        val account = lastDeletedAccount ?: return
+        viewModelScope.launch {
+            repository.saveAccount(account).onSuccess {
+                lastDeletedAccount = null
+                loadAccounts()
+            }
+        }
+    }
+
+    fun clearUndoBuffer() {
+        lastDeletedAccount = null
     }
 
     fun incrementHotpCounter(id: String) {

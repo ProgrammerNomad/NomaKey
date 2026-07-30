@@ -1,30 +1,38 @@
 package com.nomakey.authenticator.watch.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.items
-import androidx.wear.compose.material.Card
-import androidx.wear.compose.material.CircularProgressIndicator
-import androidx.wear.compose.material.Text
 import com.nomakey.authenticator.core.model.Account
 import com.nomakey.authenticator.core.model.OtpType
 import com.nomakey.authenticator.core.otp.Base32
 import com.nomakey.authenticator.core.otp.HotpGenerator
 import com.nomakey.authenticator.core.otp.TotpGenerator
+import com.nomakey.authenticator.watch.ui.components.WatchEmptyState
+import com.nomakey.authenticator.watch.ui.components.WatchOtpCard
 import kotlinx.coroutines.delay
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WatchOtpScreen(
     accounts: List<Account>,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val view = LocalView.current
+
     LaunchedEffect(Unit) {
         while (true) {
             delay(30_000)
@@ -33,43 +41,54 @@ fun WatchOtpScreen(
     }
 
     if (accounts.isEmpty()) {
-        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(
-                text = "No accounts.\nSync from phone.",
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(16.dp)
-            )
-        }
+        WatchEmptyState(
+            onSyncHint = onRefresh,
+            modifier = modifier
+        )
         return
     }
 
-    ScalingLazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(accounts, key = { it.id }) { account ->
-            WatchAccountItem(account = account)
-        }
+    val pagerState = rememberPagerState(pageCount = { accounts.size })
+
+    HorizontalPager(
+        state = pagerState,
+        modifier = modifier.fillMaxSize()
+    ) { page ->
+        val account = accounts[page]
+        WatchAccountPage(
+            account = account,
+            onCopy = { code ->
+                copyOtp(context, code)
+                view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+            },
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 8.dp, vertical = 12.dp)
+        )
     }
 }
 
 @Composable
-private fun WatchAccountItem(account: Account) {
+private fun WatchAccountPage(
+    account: Account,
+    onCopy: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     var code by remember(account.id) { mutableStateOf("------") }
-    var remaining by remember(account.id) { mutableStateOf(account.period) }
+    var remaining by remember(account.id) { mutableIntStateOf(account.period) }
 
-    LaunchedEffect(account.id, account.counter) {
+    LaunchedEffect(account.id, account.otpType, account.period, account.counter) {
         while (true) {
             try {
                 val secret = Base32.decode(account.secret)
                 if (account.otpType == OtpType.TOTP) {
-                    code = TotpGenerator.generate(
+                    val newCode = TotpGenerator.generate(
                         secret = secret,
                         period = account.period,
                         digits = account.digits,
                         algorithm = account.algorithm.getHmacAlgorithm()
                     )
+                    if (newCode != code) code = newCode
                     remaining = TotpGenerator.getRemainingSeconds(period = account.period)
                     delay(1_000)
                 } else {
@@ -88,22 +107,17 @@ private fun WatchAccountItem(account: Account) {
         }
     }
 
-    Card(onClick = { }) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = account.issuer.ifBlank { account.accountName })
-            Spacer(Modifier.height(4.dp))
-            Text(text = code, fontWeight = FontWeight.Bold)
-            if (account.otpType == OtpType.TOTP) {
-                Spacer(Modifier.height(4.dp))
-                CircularProgressIndicator(
-                    progress = remaining.toFloat() / account.period,
-                    modifier = Modifier.size(24.dp),
-                    strokeWidth = 2.dp
-                )
-            }
-        }
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        WatchOtpCard(
+            account = account,
+            otp = code,
+            secondsRemaining = remaining,
+            onClick = { onCopy(code) }
+        )
     }
+}
+
+private fun copyOtp(context: Context, code: String) {
+    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    clipboard.setPrimaryClip(ClipData.newPlainText("OTP", code))
 }

@@ -13,6 +13,7 @@ import androidx.navigation.compose.rememberNavController
 import com.nomakey.authenticator.security.ScreenshotBlocker
 import com.nomakey.authenticator.ui.navigation.NomaKeyNavHost
 import com.nomakey.authenticator.ui.navigation.Routes
+import com.nomakey.authenticator.ui.screens.isOnboardingCompleted
 import com.nomakey.authenticator.ui.theme.NomaKeyTheme
 
 class MainActivity : FragmentActivity() {
@@ -24,6 +25,7 @@ class MainActivity : FragmentActivity() {
         val app = application as NomaKeyApplication
         val appLock = app.appLockManager
         val startDestination = when {
+            !isOnboardingCompleted(this) -> Routes.ONBOARDING
             appLock.isAppLockEnabled() && (appLock.shouldShowLock() || !appLock.hasPin()) -> Routes.LOCK
             else -> Routes.ACCOUNT_LIST
         }

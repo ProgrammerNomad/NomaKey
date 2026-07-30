@@ -6,11 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.wear.compose.material.MaterialTheme
 import com.nomakey.authenticator.core.crypto.KeystoreManager
 import com.nomakey.authenticator.core.crypto.SecretEncryption
 import com.nomakey.authenticator.core.model.Account
 import com.nomakey.authenticator.watch.ui.WatchOtpScreen
+import com.nomakey.authenticator.watch.ui.theme.NomaWearTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
         secretEncryption = SecretEncryption(KeystoreManager(this))
 
         setContent {
-            MaterialTheme {
+            NomaWearTheme {
                 var accounts by remember { mutableStateOf(secretEncryption.getAllAccounts()) }
 
                 LaunchedEffect(Unit) {
